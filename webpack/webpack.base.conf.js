@@ -68,10 +68,22 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.pug(\?.*)?$/,
+        // Process Pug templates without relying on query strings.  Using `options`
+        // avoids Webpack passing inline query parameters to `pug-html-loader`,
+        // which triggers the `parseQuery` error when an import contains a query
+        // (e.g. `require('./template.pug?pretty')`).  Restrict the test to
+        // plain `.pug` files and configure the loader explicitly.
+        test: /\.pug$/,
         use: [
           'html-loader',
-          'pug-html-loader'
+          {
+            loader: 'pug-html-loader',
+            options: {
+              // Disable pretty output by default for production builds.  Set to
+              // true if you need formatted HTML in development.
+              pretty: false
+            }
+          }
         ]
       },
       {
