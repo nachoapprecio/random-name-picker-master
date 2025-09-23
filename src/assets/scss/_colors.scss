@@ -38,7 +38,7 @@ $color-slot-text: $color-black;
 
 // settings
 $color-settings-mask: rgba($color-black, 0.6);
-$color-settings-background: darken($color-red-step1);
+$color-settings-background: $color-red-step1;
 
 // textarea
 $color-input-background: $color-light-grey;
